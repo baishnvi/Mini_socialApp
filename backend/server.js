@@ -21,7 +21,18 @@ app.use('/api/posts', postRoutes);
 const PORT = process.env.PORT || 5000;
 
 connectDB().then(() => {
-  app.listen(PORT, () => {
+  const server = app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
+  });
+  server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+      const altPort = Number(PORT) + 1;
+      console.error(`Port ${PORT} is in use, trying ${altPort}...`);
+      app.listen(altPort, () => {
+        console.log(`Server running on port ${altPort}`);
+      });
+    } else {
+      console.error('Server error:', err.message);
+    }
   });
 });
