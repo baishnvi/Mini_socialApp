@@ -162,10 +162,12 @@ npm install
 The default `backend/.env` file is pre-configured:
 
 ```
-PORT=5000
+PORT=5001
 MONGO_URI=mongodb://localhost:27017/minisocial
 JWT_SECRET=minisocial_jwt_secret
 ```
+
+> **Note:** Port 5000 is used by macOS AirPlay Receiver, so the app defaults to port **5001**. If port 5001 is also in use, the server automatically tries the next available port.
 
 Change `MONGO_URI` to your MongoDB connection string if needed (e.g., for MongoDB Atlas).
 
@@ -176,7 +178,7 @@ cd backend
 npm start
 ```
 
-Runs on **http://localhost:5000**.
+Runs on **http://localhost:5001** (or the next available port if 5001 is busy).
 
 ### 4. Start the Frontend
 
@@ -187,7 +189,7 @@ cd frontend
 npm run dev
 ```
 
-Runs on **http://localhost:3000** with hot reload. API calls are proxied to port 5000 automatically via Vite config.
+Runs on **http://localhost:3000** with hot reload. API calls are proxied to port 5001 automatically via Vite config.
 
 ---
 
@@ -219,6 +221,47 @@ Runs on **http://localhost:3000** with hot reload. API calls are proxied to port
 5. Back on the Feed, you'll see your post. **Like** it or **comment** on it.
 6. Open a second browser / incognito window, sign up as a different user, and interact with the first user's post.
 7. Only the post owner sees the **delete (&times;)** button.
+
+---
+
+---
+
+## Windows Compatibility
+
+The application runs on **Windows** without any modifications. Here are some Windows-specific notes:
+
+### ✅ Works Out of the Box
+- **Node.js** — runs natively on Windows.
+- **MongoDB** — works on Windows. Download from [mongodb.com](https://www.mongodb.com/try/download/community) or use **MongoDB Atlas** (cloud).
+- **All npm packages** — no platform-specific dependencies.
+- **File paths** — `path.join()` is used everywhere, which resolves correctly on Windows (`\` separator).
+- **Multer file uploads** — works on Windows.
+
+### ⚠️ Potential Issues & Fixes
+
+| Issue | Fix |
+|---|---|
+| **Port 5001 in use** | The server auto-tries the next port. Or edit `backend/.env` and set `PORT=5002` (or any free port), then update `frontend/vite.config.js` to match. |
+| **`node_modules` path too long (Windows)** | Use npm 7+ or move the project to a shorter path like `C:\dev\MiniSocialApp`. |
+| **MongoDB not starting** | Run `"C:\Program Files\MongoDB\Server\8.0\bin\mongod.exe" --dbpath C:\data\db` in an admin terminal. Or use [MongoDB Atlas](https://www.mongodb.com/atlas) (cloud) by setting `MONGO_URI` in `.env`. |
+| **Image uploads fail silently** | Make sure the `backend/uploads/` directory exists. If not, create it manually: `mkdir backend\uploads`. |
+
+### Running on Windows
+
+```powershell
+# Terminal 1: Start MongoDB
+& "C:\Program Files\MongoDB\Server\8.0\bin\mongod.exe" --dbpath C:\data\db
+
+# Terminal 2: Start Backend
+cd backend
+npm start
+
+# Terminal 3: Start Frontend
+cd frontend
+npm run dev
+```
+
+Then open **http://localhost:3000** in your browser.
 
 ---
 
