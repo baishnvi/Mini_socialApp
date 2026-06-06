@@ -6,20 +6,21 @@ A full-stack mini social post application built with **React.js**, **Node.js**, 
 
 ## Tech Stack
 
-| Layer      | Technology                                      |
-| ---------- | ----------------------------------------------- |
-| Frontend   | React 18, React Router 6, Axios, Vite           |
-| Backend    | Node.js, Express.js                             |
-| Database   | MongoDB with Mongoose ODM                       |
-| Auth       | JWT (JSON Web Tokens) + bcryptjs                |
-| File Upload| Multer (image uploads to `backend/uploads/`)    |
-| Styling    | Plain CSS with custom orange/blue/yellow theme  |
+| Layer       | Technology                                     |
+| ----------- | ---------------------------------------------- |
+| Frontend    | React 18, React Router 6, Axios, Vite          |
+| Backend     | Node.js, Express.js                            |
+| Database    | MongoDB with Mongoose ODM                      |
+| Auth        | JWT (JSON Web Tokens) + bcryptjs               |
+| File Upload | Multer (image uploads to `backend/uploads/`)   |
+| Styling     | Plain CSS with custom orange/blue/yellow theme |
 
 ---
 
 ## Features
 
 ### 1. Account Creation & Authentication
+
 - **Signup** — Register with name, email, and password (min 6 chars).
 - **Login** — Authenticate with email and password.
 - **JWT Token** — On success, a token is stored in `localStorage` and sent with every API request via `Authorization` header.
@@ -27,12 +28,14 @@ A full-stack mini social post application built with **React.js**, **Node.js**, 
 - **Persistent Session** — Refreshing the page reads the stored token and fetches the current user.
 
 ### 2. Create Post
+
 - Users can create a post with **text**, **image**, or **both**.
 - Neither field is mandatory — at least one must be provided.
 - Image uploads are handled via `multer` and stored in `backend/uploads/`.
 - Supported image formats: JPEG, PNG, GIF, WebP (max 5 MB).
 
 ### 3. Public Feed
+
 - Displays all posts from all users, sorted newest first.
 - Each post shows:
   - User avatar (first letter of name with gradient background)
@@ -43,17 +46,20 @@ A full-stack mini social post application built with **React.js**, **Node.js**, 
   - Comment count with bubble icon
 
 ### 4. Like / Unlike Posts
+
 - Click the heart button to toggle like/unlike.
 - The icon changes from outlined (`🤍`) to filled (`❤️`) when liked.
 - Like count updates immediately.
 
 ### 5. Comment on Posts
+
 - Expand the comment section by clicking the comment button.
 - View all comments on a post (author name + text).
 - Post a new comment using the inline input form.
 - Comments are stored as embedded subdocuments in each post.
 
 ### 6. Delete Post
+
 - Only the post owner can delete their own post.
 - A delete button (&times;) appears next to the post header for the owner.
 - Clicking it removes the post permanently.
@@ -62,11 +68,11 @@ A full-stack mini social post application built with **React.js**, **Node.js**, 
 
 ## Color Theme
 
-| Color  | Hex       | Usage                               |
-| ------ | --------- | ----------------------------------- |
-| Orange | `#FF6B35` | Primary — buttons, brand, accents   |
-| Blue   | `#1E88E5` | Secondary — links, secondary buttons|
-| Yellow | `#FFC107` | Accent — avatar gradients, borders  |
+| Color  | Hex       | Usage                                |
+| ------ | --------- | ------------------------------------ |
+| Orange | `#FF6B35` | Primary — buttons, brand, accents    |
+| Blue   | `#1E88E5` | Secondary — links, secondary buttons |
+| Yellow | `#FFC107` | Accent — avatar gradients, borders   |
 
 The gradient auth page background combines light shades of all three colors.
 
@@ -121,27 +127,28 @@ MiniSocialApp/
 
 ### Auth Routes (`/api/auth`)
 
-| Method | Endpoint    | Auth Required | Description          | Request Body                          | Response                                |
-| ------ | ----------- | ------------- | -------------------- | ------------------------------------- | --------------------------------------- |
-| POST   | `/signup`   | No            | Register new user    | `{ name, email, password }`           | `{ token, user: { id, name, email } }` |
-| POST   | `/login`    | No            | Login existing user  | `{ email, password }`                 | `{ token, user: { id, name, email } }` |
-| GET    | `/me`       | Yes           | Get current user     | —                                     | `{ user }`                              |
+| Method | Endpoint  | Auth Required | Description         | Request Body                | Response                               |
+| ------ | --------- | ------------- | ------------------- | --------------------------- | -------------------------------------- |
+| POST   | `/signup` | No            | Register new user   | `{ name, email, password }` | `{ token, user: { id, name, email } }` |
+| POST   | `/login`  | No            | Login existing user | `{ email, password }`       | `{ token, user: { id, name, email } }` |
+| GET    | `/me`     | Yes           | Get current user    | —                           | `{ user }`                             |
 
 ### Post Routes (`/api/posts`)
 
-| Method | Endpoint         | Auth Required | Description          | Request Body / Params                 | Response                              |
-| ------ | ---------------- | ------------- | -------------------- | ------------------------------------- | ------------------------------------- |
-| GET    | `/`              | Yes           | Get all posts        | —                                     | `[ { post }, ... ]`                   |
-| POST   | `/`              | Yes           | Create a post        | `multipart/form-data`: `text`, `image`| `{ post }`                            |
-| POST   | `/:id/like`      | Yes           | Toggle like          | —                                     | `{ likes, likeCount }`                |
-| POST   | `/:id/comment`   | Yes           | Add comment          | `{ text }`                            | `{ comments, commentCount }`          |
-| DELETE | `/:id`           | Yes           | Delete own post      | —                                     | `{ message }`                         |
+| Method | Endpoint       | Auth Required | Description     | Request Body / Params                  | Response                     |
+| ------ | -------------- | ------------- | --------------- | -------------------------------------- | ---------------------------- |
+| GET    | `/`            | Yes           | Get all posts   | —                                      | `[ { post }, ... ]`          |
+| POST   | `/`            | Yes           | Create a post   | `multipart/form-data`: `text`, `image` | `{ post }`                   |
+| POST   | `/:id/like`    | Yes           | Toggle like     | —                                      | `{ likes, likeCount }`       |
+| POST   | `/:id/comment` | Yes           | Add comment     | `{ text }`                             | `{ comments, commentCount }` |
+| DELETE | `/:id`         | Yes           | Delete own post | —                                      | `{ message }`                |
 
 ---
 
 ## How To Run
 
 ### Prerequisites
+
 - **Node.js** v18+ installed
 - **MongoDB** running locally on port **27017** (or use MongoDB Atlas)
 
@@ -197,18 +204,18 @@ Runs on **http://localhost:3000** with hot reload. API calls are proxied to port
 
 ### Backend
 
-| Command       | Description                              |
-| ------------- | ---------------------------------------- |
-| `npm start`   | Run in production mode                   |
-| `npm run dev` | Run with nodemon (auto-restart on change)|
+| Command       | Description                               |
+| ------------- | ----------------------------------------- |
+| `npm start`   | Run in production mode                    |
+| `npm run dev` | Run with nodemon (auto-restart on change) |
 
 ### Frontend
 
-| Command         | Description                          |
-| --------------- | ------------------------------------ |
-| `npm run dev`   | Start dev server with hot reload     |
-| `npm run build` | Build for production (outputs `dist/`)|
-| `npm run preview`| Preview the production build locally|
+| Command           | Description                            |
+| ----------------- | -------------------------------------- |
+| `npm run dev`     | Start dev server with hot reload       |
+| `npm run build`   | Build for production (outputs `dist/`) |
+| `npm run preview` | Preview the production build locally   |
 
 ---
 
@@ -231,6 +238,7 @@ Runs on **http://localhost:3000** with hot reload. API calls are proxied to port
 The application runs on **Windows** without any modifications. Here are some Windows-specific notes:
 
 ### ✅ Works Out of the Box
+
 - **Node.js** — runs natively on Windows.
 - **MongoDB** — works on Windows. Download from [mongodb.com](https://www.mongodb.com/try/download/community) or use **MongoDB Atlas** (cloud).
 - **All npm packages** — no platform-specific dependencies.
@@ -239,36 +247,11 @@ The application runs on **Windows** without any modifications. Here are some Win
 
 ### ⚠️ Potential Issues & Fixes
 
-| Issue | Fix |
-|---|---|
-| **Port 5001 in use** | The server auto-tries the next port. Or edit `backend/.env` and set `PORT=5002` (or any free port), then update `frontend/vite.config.js` to match. |
-| **`node_modules` path too long (Windows)** | Use npm 7+ or move the project to a shorter path like `C:\dev\MiniSocialApp`. |
-| **MongoDB not starting** | Run `"C:\Program Files\MongoDB\Server\8.0\bin\mongod.exe" --dbpath C:\data\db` in an admin terminal. Or use [MongoDB Atlas](https://www.mongodb.com/atlas) (cloud) by setting `MONGO_URI` in `.env`. |
-| **Image uploads fail silently** | Make sure the `backend/uploads/` directory exists. If not, create it manually: `mkdir backend\uploads`. |
+| Issue                                      | Fix                                                                                                                                                                                                  |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Port 5001 in use**                       | The server auto-tries the next port. Or edit `backend/.env` and set `PORT=5002` (or any free port), then update `frontend/vite.config.js` to match.                                                  |
+| **`node_modules` path too long (Windows)** | Use npm 7+ or move the project to a shorter path like `C:\dev\MiniSocialApp`.                                                                                                                        |
+| **MongoDB not starting**                   | Run `"C:\Program Files\MongoDB\Server\8.0\bin\mongod.exe" --dbpath C:\data\db` in an admin terminal. Or use [MongoDB Atlas](https://www.mongodb.com/atlas) (cloud) by setting `MONGO_URI` in `.env`. |
+| **Image uploads fail silently**            | Make sure the `backend/uploads/` directory exists. If not, create it manually: `mkdir backend\uploads`.                                                                                              |
 
 ### Running on Windows
-
-```powershell
-# Terminal 1: Start MongoDB
-& "C:\Program Files\MongoDB\Server\8.0\bin\mongod.exe" --dbpath C:\data\db
-
-# Terminal 2: Start Backend
-cd backend
-npm start
-
-# Terminal 3: Start Frontend
-cd frontend
-npm run dev
-```
-
-Then open **http://localhost:3000** in your browser.
-
----
-
-## Security Notes
-
-- Passwords are hashed with **bcryptjs** (10 salt rounds) — never stored in plain text.
-- JWT tokens expire after **7 days**.
-- File uploads are restricted to image types only (JPEG, PNG, GIF, WebP) with a 5 MB limit.
-- Protected routes verify the JWT on every request.
-- The frontend never exposes the token — it's only sent in the `Authorization` header.
